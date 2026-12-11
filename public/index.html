@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roach Motel: check in is easy. Try leaving.</title>
+<meta name="description" content="A playable museum of the tricks companies use to stop you cancelling. Escape six rooms, then get a letter that cancels the real thing.">
+<meta name="theme-color" content="#ff9dbb">
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/motel.css">
+</head>
+<body>
+<div id="outside">
+  <header class="front" id="front">
+    <nav><a href="#desk">Cancel something real</a><a href="#book">Guest book</a></nav>
+    <h1>Roach <span>Motel</span></h1>
+    <div id="building"></div>
+    <div class="welcome">
+      <p>Checking in takes one click. Leaving takes six rooms, each built from a real trick that companies use to stop you cancelling.</p>
+      <button class="btn big" id="checkin">Check in</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="desk" id="desk">
+      <h2>The front desk</h2>
+      <p class="lead">Stuck in a real one? We'll write your way out. It's free, and nothing you type here is saved.</p>
+      <div class="cards">
+        <form class="card letter" id="letter">
+          <h3>Write my cancellation</h3>
+          <label>What are you cancelling?<input name="service" required maxlength="60" placeholder="My gym"></label>
+          <div class="two">
+            <label>Where do you live?<select name="region"><option value="us">United States</option><option value="uk">United Kingdom</option><option value="eu">European Union</option><option value="other">Somewhere else</option></select></label>
+            <label>When did you sign up?<input name="started" type="date"></label>
+          </div>
+          <div class="two">
+            <label>Your name<input name="name" maxlength="60" autocomplete="name"></label>
+            <label>Account email or number<input name="ref" maxlength="60"></label>
+          </div>
+          <p class="err" role="alert"></p>
+          <button class="btn">Write my letter</button>
+          <output id="letterout" hidden><strong id="subj"></strong><span id="body"></span><span class="acts"><button type="button" class="btn" id="copyletter">Copy letter</button><a id="mailto" href="mailto:">Open in email</a></span></output>
+        </form>
+        <form class="card wake" id="wake">
+          <h3>Book a wake-up call</h3>
+          <p>Started a free trial? Get a calendar reminder two days before they charge you.</p>
+          <label>Which trial?<input name="service" required maxlength="60" placeholder="Film streaming"></label>
+          <label>When does it end?<input name="ends" type="date" required></label>
+          <p class="err" role="alert"></p>
+          <button class="btn">Download reminder</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="book" id="book">
+      <h2>Fastest to escape</h2>
+      <ol id="board"></ol>
+      <button class="btn big" id="checkin2">Check in</button>
+    </section>
+  </main>
+  <footer><p>Letters quote the law but aren't legal advice. No roaches were billed in the making of this motel.</p></footer>
+</div>
+
+<div class="inside" id="inside" hidden>
+  <div class="hud"><strong id="hudroom"></strong><span class="meter">Pretend bill <b id="bill">$0.00</b></span><button id="quit" type="button">Climb out of the window</button></div>
+  <div class="stage" id="stage"></div>
+</div>
+<div id="roaches" aria-hidden="true"></div>
+<div class="sr" id="say" aria-live="assertive"></div>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"name":"roach-motel","version":"1.0.0","description":"A playable museum of the tricks that stop you cancelling.","private":true,"type":"module","engines":{"node":">=22.13"},"scripts":{"start":"node --disable-warning=ExperimentalWarning server/index.js","dev":"node --watch server/index.js","test":"node --disable-warning=ExperimentalWarning --test"}}
